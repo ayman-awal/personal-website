@@ -1,0 +1,26 @@
+AYMAN AWAL — RESUME TEMPLATE
+
+This is a placeholder resume. Replace it with your real resume before publishing.
+
+CONTACT
+Email: hello@example.com
+Website: [Your website URL]
+GitHub: [Your GitHub profile]
+
+SUMMARY
+[A short introduction to your background and the work you want to do.]
+
+EXPERIENCE
+[Role] — [Organization] | [Dates]
+- [What you built, contributed, or improved.]
+- [A concrete result or something you learned.]
+
+PROJECTS
+[Project name] | [Technologies]
+- [The problem, your contribution, and the result.]
+
+EDUCATION
+[Degree or program] — [Institution] | [Dates]
+
+SKILLS
+[Your real tools, languages, and skills.]

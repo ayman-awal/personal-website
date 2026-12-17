@@ -1,0 +1,17 @@
+# Project dependencies
+.cache
+node_modules
+yarn-error.log
+
+# Build directory
+/public
+.DS_Store
+
+.vscode/
+
+# Local backups and environment files
+.backups/
+.env
+.env.*
+!.env.example
+.DS_Store
