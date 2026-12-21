@@ -75,14 +75,18 @@ const TagTemplate = ({ pageContext, data, location }) => {
                   <Link to={slug}>{title}</Link>
                 </h2>
                 <p className="subtitle">
-                  <time>
-                    {new Date(date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                  <span>&nbsp;&mdash;&nbsp;</span>
+                  {date && (
+                    <>
+                      <time dateTime={date}>
+                        {new Date(date).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </time>
+                      <span>&nbsp;&mdash;&nbsp;</span>
+                    </>
+                  )}
                   {tags &&
                     tags.length > 0 &&
                     tags.map((tag, i) => (
@@ -124,10 +128,10 @@ TagTemplate.propTypes = {
 };
 
 export const pageQuery = graphql`
-  query($tag: String!) {
+  query ($tag: String!) {
     allMarkdownRemark(
       limit: 2000
-      sort: { frontmatter: { date: DESC } }
+      sort: { frontmatter: { order: ASC } }
       filter: { frontmatter: { tags: { in: [$tag] } } }
     ) {
       totalCount

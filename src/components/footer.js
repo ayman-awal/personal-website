@@ -66,30 +66,26 @@ const StyledCredit = styled.div`
   }
 `;
 
-const Footer = () => {
-  return (
-    <StyledFooter>
-      <StyledSocialLinks>
-        <ul>
-          {socialMedia &&
-            socialMedia.map(({ name, url }, i) => (
-              <li key={i}>
-                <a href={url} aria-label={name}>
-                  <Icon name={name} />
-                </a>
-              </li>
-            ))}
-        </ul>
-      </StyledSocialLinks>
+const Footer = () => (
+  <StyledFooter>
+    <StyledSocialLinks>
+      <ul>
+        {socialMedia &&
+          socialMedia.map(({ name, url }, i) => (
+            <li key={i}>
+              <a href={url} aria-label={name}>
+                <Icon name={name} />
+              </a>
+            </li>
+          ))}
+      </ul>
+    </StyledSocialLinks>
 
-      <StyledCredit>
-        <a href="https://brittanychiang.com/">Design &amp; original code by Brittany Chiang</a>
-        <div style={{ marginTop: 12 }}>Personalized for Ayman Awal</div>
-        <div style={{ marginTop: 12, lineHeight: 1.7 }}>Sample content, resume, and social links</div>
-      </StyledCredit>
-    </StyledFooter>
-  );
-};
-
+    <StyledCredit>
+      <a href="https://brittanychiang.com/">Design &amp; original code by Brittany Chiang</a>
+      <div style={{ marginTop: 12 }}>Personalized for Ayman Awal</div>
+    </StyledCredit>
+  </StyledFooter>
+);
 
 export default Footer;

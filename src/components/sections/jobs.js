@@ -6,6 +6,7 @@ import { srConfig } from '@config';
 import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
+import { groupJobsByCompany } from '@utils/groupJobsByCompany';
 
 const StyledJobsSection = styled.section`
   max-width: 700px;
@@ -141,6 +142,10 @@ const StyledTabPanel = styled.div`
   height: auto;
   padding: 10px 5px;
 
+  .job-role + .job-role {
+    margin-top: 40px;
+  }
+
   ul {
     ${({ theme }) => theme.mixins.fancyList};
   }
@@ -173,9 +178,11 @@ const Jobs = () => {
       ) {
         edges {
           node {
+            id
             frontmatter {
               title
               company
+              tabLabel
               location
               range
               url
@@ -187,7 +194,7 @@ const Jobs = () => {
     }
   `);
 
-  const jobsData = data.jobs.edges;
+  const employers = groupJobsByCompany(data.jobs.edges);
 
   const [activeTabId, setActiveTabId] = useState(0);
   const [tabFocus, setTabFocus] = useState(null);
@@ -248,59 +255,64 @@ const Jobs = () => {
 
       <div className="inner">
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
-          {jobsData &&
-            jobsData.map(({ node }, i) => {
-              const { company } = node.frontmatter;
-              return (
-                <StyledTabButton
-                  key={i}
-                  isActive={activeTabId === i}
-                  onClick={() => setActiveTabId(i)}
-                  ref={el => (tabs.current[i] = el)}
-                  id={`tab-${i}`}
-                  role="tab"
-                  tabIndex={activeTabId === i ? '0' : '-1'}
-                  aria-selected={activeTabId === i ? true : false}
-                  aria-controls={`panel-${i}`}>
-                  <span>{company}</span>
-                </StyledTabButton>
-              );
-            })}
+          {employers.map(({ company, tabLabel }, i) => (
+            <StyledTabButton
+              key={company}
+              isActive={activeTabId === i}
+              onClick={() => setActiveTabId(i)}
+              ref={el => (tabs.current[i] = el)}
+              id={`tab-${i}`}
+              role="tab"
+              tabIndex={activeTabId === i ? '0' : '-1'}
+              aria-selected={activeTabId === i ? true : false}
+              aria-controls={`panel-${i}`}>
+              <span>{tabLabel || company}</span>
+            </StyledTabButton>
+          ))}
           <StyledHighlight activeTabId={activeTabId} />
         </StyledTabList>
 
         <StyledTabPanels>
-          {jobsData &&
-            jobsData.map(({ node }, i) => {
-              const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
+          {employers.map(({ company, roles }, i) => (
+            <CSSTransition key={company} in={activeTabId === i} timeout={250} classNames="fade">
+              <StyledTabPanel
+                id={`panel-${i}`}
+                role="tabpanel"
+                tabIndex={activeTabId === i ? '0' : '-1'}
+                aria-labelledby={`tab-${i}`}
+                aria-hidden={activeTabId !== i}
+                hidden={activeTabId !== i}>
+                {roles.map(({ id, frontmatter, html }) => {
+                  const { title, url, range, location } = frontmatter;
 
-              return (
-                <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
-                  <StyledTabPanel
-                    id={`panel-${i}`}
-                    role="tabpanel"
-                    tabIndex={activeTabId === i ? '0' : '-1'}
-                    aria-labelledby={`tab-${i}`}
-                    aria-hidden={activeTabId !== i}
-                    hidden={activeTabId !== i}>
-                    <h3>
-                      <span>{title}</span>
-                      <span className="company">
-                        &nbsp;@&nbsp;
-                        <a href={url} className="inline-link">
-                          {company}
-                        </a>
-                      </span>
-                    </h3>
+                  return (
+                    <article key={id} className="job-role" aria-labelledby={`role-${id}`}>
+                      <h3 id={`role-${id}`}>
+                        <span>{title}</span>
+                        <span className="company">
+                          &nbsp;@&nbsp;
+                          {url ? (
+                            <a href={url} className="inline-link">
+                              {company}
+                            </a>
+                          ) : (
+                            <span>{company}</span>
+                          )}
+                        </span>
+                      </h3>
 
-                    <p className="range">{range}</p>
+                      <p className="range">
+                        {range}
+                        {location && ` · ${location}`}
+                      </p>
 
-                    <div dangerouslySetInnerHTML={{ __html: html }} />
-                  </StyledTabPanel>
-                </CSSTransition>
-              );
-            })}
+                      <div dangerouslySetInnerHTML={{ __html: html }} />
+                    </article>
+                  );
+                })}
+              </StyledTabPanel>
+            </CSSTransition>
+          ))}
         </StyledTabPanels>
       </div>
     </StyledJobsSection>

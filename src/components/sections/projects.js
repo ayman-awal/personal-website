@@ -6,6 +6,7 @@ import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
+import { getProjectLinks } from '@utils/projectLinks';
 
 const StyledProjectsSection = styled.section`
   display: flex;
@@ -145,6 +146,14 @@ const StyledProject = styled.li`
     }
   }
 
+  .project-context {
+    margin-bottom: 12px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    line-height: 1.6;
+  }
+
   .project-tech-list {
     display: flex;
     align-items: flex-end;
@@ -174,15 +183,19 @@ const Projects = () => {
           fileAbsolutePath: { regex: "/content/projects/" }
           frontmatter: { showInProjects: { ne: false } }
         }
-        sort: { frontmatter: { date: DESC } }
+        sort: { frontmatter: { order: ASC } }
       ) {
         edges {
           node {
             frontmatter {
               title
+              category
+              projectType
               tech
               github
+              frontend
               external
+              caseStudy
             }
             html
           }
@@ -214,7 +227,8 @@ const Projects = () => {
 
   const projectInner = node => {
     const { frontmatter, html } = node;
-    const { github, external, title, tech } = frontmatter;
+    const { title, tech, category } = frontmatter;
+    const links = getProjectLinks(frontmatter);
 
     return (
       <div className="project-inner">
@@ -223,31 +237,59 @@ const Projects = () => {
             <div className="folder">
               <Icon name="Folder" />
             </div>
-            <div className="project-links">
-              {github && (
-                <a href={github} aria-label="GitHub Link" target="_blank" rel="noreferrer">
-                  <Icon name="GitHub" />
-                </a>
-              )}
-              {external && (
-                <a
-                  href={external}
-                  aria-label="External Link"
-                  className="external"
-                  target="_blank"
-                  rel="noreferrer">
-                  <Icon name="External" />
-                </a>
-              )}
-            </div>
+            {links.primary && (
+              <div className="project-links">
+                {links.github && (
+                  <a
+                    href={links.github}
+                    aria-label={`${title} source code`}
+                    target="_blank"
+                    rel="noreferrer">
+                    <Icon name="GitHub" />
+                  </a>
+                )}
+                {links.frontend && (
+                  <a
+                    href={links.frontend}
+                    aria-label={`${title} frontend source`}
+                    target="_blank"
+                    rel="noreferrer">
+                    <Icon name="GitHub" />
+                  </a>
+                )}
+                {links.external && (
+                  <a
+                    href={links.external}
+                    aria-label={`${title} website`}
+                    className="external"
+                    target="_blank"
+                    rel="noreferrer">
+                    <Icon name="External" />
+                  </a>
+                )}
+                {links.caseStudy && (
+                  <Link to={links.caseStudy} aria-label={`Read the ${title} case study`}>
+                    <Icon name="Bookmark" />
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
 
           <h3 className="project-title">
-            <a href={external} target="_blank" rel="noreferrer">
-              {title}
-            </a>
+            {links.primary ? (
+              <a
+                href={links.primary}
+                target={links.caseStudy ? undefined : '_blank'}
+                rel={links.caseStudy ? undefined : 'noreferrer'}>
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h3>
 
+          {category && <p className="project-context">{category}</p>}
           <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />
         </header>
 
@@ -303,9 +345,11 @@ const Projects = () => {
         )}
       </ul>
 
-      <button className="more-button" onClick={() => setShowMore(!showMore)}>
-        Show {showMore ? 'Less' : 'More'}
-      </button>
+      {projects.length > GRID_LIMIT && (
+        <button className="more-button" onClick={() => setShowMore(!showMore)}>
+          Show {showMore ? 'Less' : 'More'}
+        </button>
+      )}
     </StyledProjectsSection>
   );
 };

@@ -21,7 +21,7 @@ const StyledAboutSection = styled.section`
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-gap: 0 10px;
     padding: 0;
     margin: 20px 0 0 0;
@@ -134,8 +134,10 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <div>
-            {profile.about.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            <p>A few tools in this sample toolkit:</p>
+            {profile.about.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+            <p>Here are some technologies I've worked with:</p>
           </div>
 
           <ul className="skills-list">

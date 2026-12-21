@@ -216,6 +216,12 @@ const StyledProject = styled.li`
     margin-left: -10px;
     color: var(--lightest-slate);
 
+    .source-label {
+      margin-left: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xxs);
+    }
+
     a {
       ${({ theme }) => theme.mixins.flexCenter};
       padding: 10px;
@@ -300,6 +306,17 @@ const StyledProject = styled.li`
         filter: grayscale(100%) contrast(1) brightness(50%);
       }
     }
+
+    img.img {
+      display: block;
+      width: 100%;
+      height: auto;
+
+      @media (max-width: 768px) {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
   }
 `;
 
@@ -307,20 +324,26 @@ const Featured = () => {
   const data = useStaticQuery(graphql`
     {
       featured: allMarkdownRemark(
-        filter: { fileAbsolutePath: { regex: "/content/featured/" } }
-        sort: { frontmatter: { date: ASC } }
+        filter: {
+          fileAbsolutePath: { regex: "/content/featured/" }
+          frontmatter: { projectType: { eq: "personal" } }
+        }
+        sort: { frontmatter: { order: ASC } }
       ) {
         edges {
           node {
             frontmatter {
               title
+              category
               cover {
+                publicURL
                 childImageSharp {
                   gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
                 }
               }
               tech
               github
+              frontend
               external
               cta
             }
@@ -355,14 +378,14 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta } = frontmatter;
-            const image = getImage(cover);
+            const { external, title, tech, github, frontend, cover, cta, category } = frontmatter;
+            const image = cover?.childImageSharp ? getImage(cover) : null;
 
             return (
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
-                    <p className="project-overline">Featured Project</p>
+                    <p className="project-overline">{category || 'Featured Project'}</p>
 
                     <h3 className="project-title">
                       <a href={external}>{title}</a>
@@ -388,12 +411,24 @@ const Featured = () => {
                         </a>
                       )}
                       {github && (
-                        <a href={github} aria-label="GitHub Link">
+                        <a
+                          href={github}
+                          aria-label={`${title} ${frontend ? 'backend source' : 'source code'}`}>
                           <Icon name="GitHub" />
+                          {frontend && <span className="source-label">Backend</span>}
+                        </a>
+                      )}
+                      {frontend && (
+                        <a href={frontend} aria-label={`${title} frontend source`}>
+                          <Icon name="GitHub" />
+                          <span className="source-label">Frontend</span>
                         </a>
                       )}
                       {external && !cta && (
-                        <a href={external} aria-label="External Link" className="external">
+                        <a
+                          href={external}
+                          aria-label={`Read the ${title} project story`}
+                          className="external">
                           <Icon name="External" />
                         </a>
                       )}
@@ -403,7 +438,16 @@ const Featured = () => {
 
                 <div className="project-image">
                   <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
+                    {image ? (
+                      <GatsbyImage image={image} alt={title} className="img" />
+                    ) : (
+                      <img
+                        src={cover.publicURL}
+                        alt={`${title} — conceptual system overview`}
+                        className="img"
+                        loading="lazy"
+                      />
+                    )}
                   </a>
                 </div>
               </StyledProject>

@@ -5,6 +5,7 @@ import {
   IconBookmark,
   IconCodepen,
   IconExternal,
+  IconEmail,
   IconFolder,
   IconFork,
   IconGitHub,
@@ -27,6 +28,8 @@ const Icon = ({ name }) => {
       return <IconCodepen />;
     case 'External':
       return <IconExternal />;
+    case 'Email':
+      return <IconEmail />;
     case 'Folder':
       return <IconFolder />;
     case 'Fork':

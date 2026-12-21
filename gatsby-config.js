@@ -3,8 +3,7 @@ const config = require('./src/config');
 module.exports = {
   siteMetadata: {
     title: config.profile.name,
-    description:
-      config.profile.introduction,
+    description: config.profile.description,
     siteUrl: process.env.GATSBY_SITE_URL || 'https://example.com', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '',

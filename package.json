@@ -17,7 +17,9 @@
     "clean": "node ./node_modules/gatsby/cli.js clean",
     "lint-staged": "lint-staged",
     "dev": "node ./node_modules/gatsby/cli.js develop",
-    "preview": "node ./node_modules/gatsby/cli.js serve"
+    "preview": "node ./node_modules/gatsby/cli.js serve",
+    "lint": "node ./node_modules/eslint/bin/eslint.js src gatsby-*.js tests",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@gatsbyjs/reach-router": "^2.0.1",

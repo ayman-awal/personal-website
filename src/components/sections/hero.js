@@ -10,8 +10,8 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
-  height: 100vh;
-  padding: 0;
+  height: auto;
+  padding: var(--nav-height) 0 80px;
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
@@ -64,7 +64,11 @@ const Hero = () => {
   const two = <h2 className="big-heading">{profile.name}.</h2>;
   const three = <h3 className="big-heading">{profile.headline}</h3>;
   const four = <p>{profile.introduction}</p>;
-  const five = <a className="email-link" href="#projects">Explore my work</a>;
+  const five = (
+    <a className="email-link" href="#projects">
+      Explore my work
+    </a>
+  );
 
   const items = [one, two, three, four, five];
 

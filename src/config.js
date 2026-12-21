@@ -1,24 +1,43 @@
 module.exports = {
-  email: 'hello@example.com',
+  email: 'ayman.s.awal10@gmail.com',
 
   profile: {
     name: 'Ayman Awal',
-    headline: 'I build things for the web.',
-    introduction: 'A curious developer who enjoys turning ideas into thoughtful digital experiences. This is a space for my projects, experiments, and the things I am learning along the way.',
+    headline: 'I build software that solves real-world problems.',
+    introduction:
+      'I\'m a software engineer currently pursuing my Master\'s in Computer Science at the University of Texas at Dallas. My experience spans backend engineering, AI-powered automation, real-time communication systems, and full-stack development. I\'m interested in building reliable software, understanding how complex systems work, and turning ideas into meaningful products.',
+    description:
+      'Software engineer and Computer Science master\'s student at UT Dallas, building backend systems, AI automation, and reliable full-stack applications.',
     about: [
-      'Hello! I am Ayman. This is where a short introduction to my background, interests, and the kind of work I enjoy will go.',
-      'For now, this is sample biography text. Replace it with the experiences, projects, and people that have shaped the way you think and build.',
-      'Outside the editor, there is another story to tell. Add your interests, side projects, and the everyday things that keep you curious.',
+      'I\'m Ayman, a software engineer with a background in computer science and a growing interest in building reliable, scalable software. I earned my Bachelor\'s in Computer Science from Penn State University in 2023 and am currently pursuing my Master\'s in Computer Science at the University of Texas at Dallas.',
+      'My professional experience has involved building AI-powered voice automation, integrating telephony and CRM platforms, developing payment systems, and creating full-stack applications. I\'m particularly interested in backend engineering, system design, cloud infrastructure, and the engineering behind production software.',
+      'Outside of software engineering, I enjoy working out, cars, and traveling. I\'m passionate about continuous self-improvement and aspire to build products that solve meaningful problems.',
     ],
-    skills: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'HTML & CSS', 'Git & GitHub'],
-    contact: 'A project, an interesting idea, or a friendly hello — there is always room for a good conversation. Replace this with a note about the opportunities and collaborations you are interested in.',
+    skills: [
+      'Python',
+      'Java',
+      'JavaScript & TypeScript',
+      'Spring Boot',
+      'React & Next.js',
+      'Node.js & Express.js',
+      'PostgreSQL & MySQL',
+      'Flask',
+      'PHP',
+      'Docker',
+      'AWS',
+      'GitHub Actions',
+    ],
+    contact: [
+      'I\'m currently pursuing my Master\'s in Computer Science and exploring full-time software engineering opportunities following my graduation in May 2027.',
+      'I\'m always interested in connecting with fellow engineers, discussing interesting technical problems, and exploring opportunities to build meaningful products.',
+      'Whether you have an opportunity, an idea, or just want to say hello, feel free to reach out.',
+    ],
   },
 
-  // Placeholder links: replace with your public profiles.
   socialMedia: [
-    { name: 'GitHub', url: 'https://github.com/' },
-    { name: 'Linkedin', url: 'https://www.linkedin.com/' },
-    { name: 'Codepen', url: 'https://codepen.io/' },
+    { name: 'GitHub', url: 'https://github.com/ayman-awal' },
+    { name: 'Linkedin', url: 'https://www.linkedin.com/in/aymanawal/' },
+    { name: 'Email', url: 'mailto:ayman.s.awal10@gmail.com' },
   ],
 
   navLinks: [

@@ -7,12 +7,19 @@
 const path = require('path');
 const _ = require('lodash');
 
-// Keep optional archive links queryable when placeholder projects omit them.
+// Keep optional project metadata queryable across Markdown collections.
 exports.createSchemaCustomization = ({ actions }) => {
   actions.createTypes(`
     type MarkdownRemarkFrontmatter {
       ios: String
       android: String
+      order: Int
+      category: String
+      projectType: String
+      caseStudy: String
+      frontend: String
+      tabLabel: String
+      cover: File @fileByRelativePath
     }
   `);
 };
@@ -26,7 +33,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     {
       postsRemark: allMarkdownRemark(
         filter: { fileAbsolutePath: { regex: "/content/posts/" } }
-        sort: { frontmatter: { date: DESC } }
+        sort: { frontmatter: { order: ASC } }
         limit: 1000
       ) {
         edges {

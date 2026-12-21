@@ -1,26 +1,55 @@
-AYMAN AWAL — RESUME TEMPLATE
-
-This is a placeholder resume. Replace it with your real resume before publishing.
+AYMAN AWAL
+Software Engineer
 
 CONTACT
-Email: hello@example.com
-Website: [Your website URL]
-GitHub: [Your GitHub profile]
-
-SUMMARY
-[A short introduction to your background and the work you want to do.]
-
-EXPERIENCE
-[Role] — [Organization] | [Dates]
-- [What you built, contributed, or improved.]
-- [A concrete result or something you learned.]
-
-PROJECTS
-[Project name] | [Technologies]
-- [The problem, your contribution, and the result.]
+ayman.s.awal10@gmail.com
+https://github.com/ayman-awal
+https://www.linkedin.com/in/aymanawal/
 
 EDUCATION
-[Degree or program] — [Institution] | [Dates]
+University of Texas at Dallas
+Master's in Computer Science — expected graduation May 2027
 
-SKILLS
-[Your real tools, languages, and skills.]
+Penn State University
+Bachelor's in Computer Science — 2023
+
+EXPERIENCE
+
+
+Software Engineer Co-op — Genusys Inc.
+May 2026 – November 2026 | Lewisville, TX
+- Engineered an AI voice bot integrated into an insurance IVR using Python, Flask, and OpenAI GPT-4.1-mini, handling 50,000+ monthly customer conversations and automating payment collection without agent involvement.
+- Built LLM tool orchestration using OpenAI function calling and Python session management to coordinate policy retrieval, customer verification, payment processing, and routing to agents or voicemail.
+- Implemented payment safeguards using explicit customer confirmations, runtime eligibility checks, and session-level duplicate-submission protection to prevent repeated payment requests within an active call.
+- Built a full-stack analytics dashboard using PHP, JavaScript, and MySQL with authentication, database schema design, SQL reporting, and call-level drilldowns to centralize payment, verification, and escalation monitoring.
+
+Software Engineer — Genusys Inc.
+January 2024 – August 2025 | Lewisville, TX
+- Engineered a Cloud Telephony Integration (CTI) plugin connecting CRM and PBX systems through single sign-on (SSO), reducing agent login and setup time by 50% while enabling call management within the CRM.
+- Integrated CRM SDK events with PBX REST APIs to enable click-to-call, automatic call logging, and customer interaction tracking, allowing agents to spend less time on manual dialing and recordkeeping.
+- Developed event-driven WebSocket handlers for real-time PBX communication, implementing session keepalives, automatic reconnection, and pending dialing request recovery to minimize disruptions to agent calling workflows.
+- Built PHP backend integrations for Authorize.Net, PayPal Express, Apple Pay, and Google Pay, handling transactions, payment status, and gateway errors to expand customer payment options.
+- Developed Node.js/Express REST APIs with JWT authentication, role-based access control, and PostgreSQL integration to support secure user and application data management.
+
+Teaching Assistant — Penn State College of Engineering
+August 2021 – May 2023 | University Park, PA
+- Instructed and mentored 200+ students in Object-Oriented Programming (Java) and Systems Programming (C), leading weekly recitations and providing hands-on debugging support.
+
+PROJECTS
+
+SignalOps
+An incident management platform that transforms external alerts into actionable incidents. I built SignalOps to help engineers monitor events in real time, manage incident lifecycles, maintain audit trails, and track operational metrics.
+Technologies: Java, Spring Boot, PostgreSQL, Next.js, TypeScript, WebSockets, AWS, Docker, GitHub Actions
+Backend: https://github.com/ayman-awal/signalops-backend
+Frontend: https://github.com/ayman-awal/signalops-frontend
+
+AI Voice Automation
+An AI-powered voice automation system integrated into an insurance IVR. I worked on coordinating customer verification, policy retrieval, payment collection, and call routing through LLM function calling and session management. The system handled over 50,000 monthly customer conversations.
+Technologies: Python, Flask, OpenAI API, Function Calling, PHP, MySQL
+
+Cloud Telephony Integration
+A CRM-integrated telephony application that enables agents to initiate calls, manage customer interactions, and automatically record call activity through a unified interface. I developed real-time communication and recovery mechanisms to support reliable agent workflows.
+Technologies: JavaScript, REST APIs, WebSockets, SSO, CRM SDK
+
+TECHNOLOGIES
+Python, Java, JavaScript & TypeScript, Spring Boot, React & Next.js, Node.js & Express.js, PostgreSQL & MySQL, Flask, PHP, Docker, AWS, GitHub Actions

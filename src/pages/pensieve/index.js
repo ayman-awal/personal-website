@@ -152,9 +152,7 @@ const PensievePage = ({ location, data }) => {
       <StyledMainContainer>
         <header>
           <h1 className="big-heading">Project notes</h1>
-          <p className="subtitle">
-            A collection of sample project stories
-          </p>
+          <p className="subtitle">Project stories and engineering notes</p>
         </header>
 
         <StyledGrid>
@@ -162,7 +160,7 @@ const PensievePage = ({ location, data }) => {
             posts.map(({ node }, i) => {
               const { frontmatter } = node;
               const { title, description, slug, date, tags } = frontmatter;
-              const formattedDate = new Date(date).toLocaleDateString();
+              const formattedDate = date ? new Date(date).toLocaleDateString() : 'Project story';
 
               return (
                 <StyledPost key={i}>
@@ -209,8 +207,11 @@ export default PensievePage;
 export const pageQuery = graphql`
   {
     allMarkdownRemark(
-      filter: { fileAbsolutePath: { regex: "/content/posts/" }, frontmatter: { draft: { ne: true } } }
-      sort: { frontmatter: { date: DESC } }
+      filter: {
+        fileAbsolutePath: { regex: "/content/posts/" }
+        frontmatter: { draft: { ne: true } }
+      }
+      sort: { frontmatter: { order: ASC } }
     ) {
       edges {
         node {

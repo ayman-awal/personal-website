@@ -10,7 +10,7 @@ Imported the original React components, Gatsby pages/templates, styled-component
 
 Brittany's personal Markdown content, portrait, project screenshots, resume, sharing image, Google Analytics ID, and Google verification token have been replaced or omitted. Original build hooks were not activated in the local Git repository. Git history and remotes were preserved.
 
-Personalization includes Ayman's name, an A monogram in the original hexagon, a monogram portrait placeholder, original sample project artwork from the earlier local portfolio, sample experience/project Markdown, a resume template, and visible credit linking to Brittany's website.
+Personalization includes Ayman's supplied biography, education, work experience, projects, project stories, and real contact links. SignalOps is the sole featured independent project. Five Genusys Inc. engineering projects and the portfolio adaptation appear in the other-project grid. An A monogram appears in the original hexagon. The portrait remains a monogram placeholder. SignalOps retains its original SVG conceptual architecture cover. The text résumé is assembled from the supplied facts. Visible attribution links to Brittany's website.
 
 Compatibility changes:
 
@@ -23,5 +23,9 @@ Compatibility changes:
 - `.npmrc` uses `legacy-peer-deps=true`, following Gatsby's migration guidance for npm and older community plugins; the resulting dependency set is validated with a production build.
 - Ajv 8 is explicitly included as a development dependency so Webpack's validator resolves the version required by `ajv-keywords` 5.
 - The smaller-project grid has an explicit full width so shorter placeholder descriptions retain the original three-column desktop layout.
+- Longer personal copy has a flexible-height introduction, and the twelve supplied technologies wrap within the biography grid.
+- The featured component supports SVG diagrams as well as Gatsby-processed raster images, project context labels, and separate backend/frontend repository links.
+- Project collections use explicit ordering; optional dates are omitted rather than invented. Experience tabs group roles by employer, with short labels and roles in reverse chronological order.
+- Project metadata distinguishes personal and professional work. A shared helper suppresses professional repository links and supports optional future case-study links without creating placeholder anchors.
 
 The original layout, navy/mint palette, typography, section components, featured project composition, archive, project grid, responsive navigation, and animations are retained.

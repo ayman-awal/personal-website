@@ -59,12 +59,13 @@ const Contact = () => {
 
       <h2 className="title">Get In Touch</h2>
 
-      <p>{profile.contact}</p>
+      {profile.contact.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
 
       <a className="email-link" href={`mailto:${email}`}>
         Say Hello
       </a>
-      <p style={{ fontSize: 13, marginTop: 24 }}>Placeholder email: {email}</p>
     </StyledContactSection>
   );
 };
