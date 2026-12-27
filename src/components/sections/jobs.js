@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from '@hooks';
 import { groupJobsByCompany } from '@utils/groupJobsByCompany';
 
 const StyledJobsSection = styled.section`
-  max-width: 700px;
+  max-width: 895px;
 
   .inner {
     display: flex;
@@ -26,13 +26,16 @@ const StyledJobsSection = styled.section`
 `;
 
 const StyledTabList = styled.div`
-  position: relative;
+  position: sticky;
+  top: calc(var(--nav-height) + 16px);
+  align-self: flex-start;
   z-index: 3;
   flex-shrink: 0;
   width: max-content;
   padding: 0;
   margin: 0;
   list-style: none;
+  background-color: var(--background);
 
   @media (max-width: 600px) {
     display: flex;
@@ -40,6 +43,7 @@ const StyledTabList = styled.div`
     overflow-x: auto;
     overscroll-behavior-x: contain;
     margin-bottom: 28px;
+    box-shadow: 0 8px 16px -12px var(--navy-shadow);
   }
 `;
 
@@ -210,6 +214,20 @@ const Jobs = () => {
   // Only re-run the effect if tabFocus changes
   useEffect(() => focusTab(), [tabFocus]);
 
+  const selectEmployer = id => {
+    const section = revealContainer.current;
+    const shouldScroll = id !== activeTabId && section?.getBoundingClientRect().top < 0;
+    setActiveTabId(id);
+
+    // A shorter employer entry should not open above the current scroll position.
+    if (shouldScroll) {
+      section.scrollIntoView({
+        block: 'start',
+        behavior: prefersReducedMotion ? 'instant' : 'smooth',
+      });
+    }
+  };
+
   // Focus on tabs when using up & down arrow keys
   const onKeyDown = e => {
     switch (e.key) {
@@ -241,7 +259,7 @@ const Jobs = () => {
             <StyledTabButton
               key={company}
               isActive={activeTabId === i}
-              onClick={() => setActiveTabId(i)}
+              onClick={() => selectEmployer(i)}
               ref={el => (tabs.current[i] = el)}
               id={`tab-${i}`}
               role="tab"

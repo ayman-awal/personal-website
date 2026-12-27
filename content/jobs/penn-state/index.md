@@ -1,7 +1,7 @@
 ---
 date: "2021-08-01"
-title: "Teaching Assistant"
-company: "Penn State College of Engineering"
+title: "Undergraduate Teaching Assistant"
+company: "Penn State University"
 tabLabel: "Penn State"
 range: "August 2021 – May 2023"
 location: "University Park, PA"
