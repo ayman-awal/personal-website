@@ -1,6 +1,16 @@
 # Ayman Awal — Personal Website
 
-A personalized version of [Brittany Chiang's v4 portfolio](https://github.com/bchiang7/v4), using her original Gatsby components, styling, layout, and animations. Her MIT license is preserved in `LICENSE`, and visible design/code attribution links to her website in the footer.
+A personalized version of [Brittany Chiang's v4 portfolio](https://github.com/bchiang7/v4), retaining its Gatsby foundation, section layout, and animations with a restrained charcoal visual theme. Warm off-white text, a single muted steel-blue accent, clear sans-serif typography, and a rounded monogram give it a distinct identity. Her MIT license is preserved in `LICENSE`, and visible design/code attribution links to her website in the footer.
+
+Main reading copy uses a native sans-serif font at 18px, brighter text, and generous line spacing. Headings use stronger weights, project descriptions use the same reading size, and experience bullets have extra spacing. Code blocks retain their monospace font.
+
+The shared color palette lives in `src/config.js` under `colors`; `src/styles/variables.js` exposes semantic CSS tokens and compatibility aliases for the original components. The dark theme also covers navigation, the loader, project stories, and code blocks.
+
+Original geometric background layers in `src/components/background-scene.js` shift gently with scroll position. They use passive scroll events and one scheduled animation frame, without a continuous animation loop or third-party assets. Reduced-motion preferences keep the background static. About and Contact have angled color bands, inspired by the section transitions on Jason Chhay's portfolio while retaining this site's section layout.
+
+The About toolkit uses `profile.skillGroups` (Languages, Frameworks, and Data & delivery); `profile.skills` is derived from the same data. Contact renders its paragraphs, mail button, and visible email address immediately, independently of scroll-reveal animations.
+
+Responsive styles use fluid page gutters and headings, image containment, project cards that can shrink below their usual minimum width, and a locally scrollable employer tab row on narrow screens. Button-style navigation and project actions have at least 44px touch targets. The palette pairs charcoal surfaces with off-white headings, readable gray body text, and a muted steel-blue accent shared by links, buttons, and Contact. Section bands and scrolling shapes use subtle tonal changes and flat fills rather than colorful gradients. All palette values, including section colors, are maintained in `src/config.js`.
 
 ## Run locally
 
@@ -32,7 +42,7 @@ If an interrupted installation leaves Sharp's native image module unavailable, r
 - `content/featured/`: independently designed, built, and deployed personal projects. Only SignalOps is featured at present. SVG illustrations and raster screenshots are supported.
 - `content/projects/`: the other-project cards and archive rows. `projectType` distinguishes `personal` from `professional`, `company` provides organization attribution, and `showInProjects` controls grid visibility.
 - `content/posts/`: project stories rendered with the original post template.
-- `src/images/me.png`: portrait placeholder.
+- `src/images/me.jpg`: supplied About Me portrait, converted from HEIC to an optimized JPEG for browser compatibility. Gatsby generates responsive JPEG, WebP, and AVIF variants while preserving the photo's original framing and aspect ratio.
 - `src/images/logo.png` and `src/components/icons/{logo,loader}.js`: personalized A monogram.
 - `static/resume.txt`: text résumé built from the supplied education, experience, projects, and contact details, linked from the navigation and mobile menu.
 - `static/og.png`: personalized social-sharing image.
@@ -53,7 +63,7 @@ The latest experience wording is preserved verbatim in `content/jobs/` and the r
 
 Project order is controlled by the `order` frontmatter field. Project creation/publication dates were not supplied: no dates are invented, story pages omit undated timestamps, and the archive uses an em dash for an unknown year. Job entries retain the supplied date ranges and locations. The diagrams are conceptual system overviews based on the supplied descriptions, not product screenshots.
 
-The portrait is still a monogram placeholder. Set your real site domain before publishing, as described below.
+The About Me section uses the supplied portrait. Set your real site domain before publishing, as described below.
 
 ## Deployment
 

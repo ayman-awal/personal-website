@@ -3,11 +3,19 @@ import PropTypes from 'prop-types';
 import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
+import BackgroundScene from './background-scene';
 
 const StyledContent = styled.div`
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
+  #content {
+    position: relative;
+    z-index: 1;
+  }
 `;
 
 const Layout = ({ children, location }) => {
@@ -62,6 +70,7 @@ const Layout = ({ children, location }) => {
             <Loader finishLoading={() => setIsLoading(false)} />
           ) : (
             <StyledContent>
+              <BackgroundScene />
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
               <Email isHome={isHome} />

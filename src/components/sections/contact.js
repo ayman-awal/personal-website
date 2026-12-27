@@ -1,13 +1,28 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import { srConfig, email, profile } from '@config';
-import sr from '@utils/sr';
-import { usePrefersReducedMotion } from '@hooks';
+import { email, profile } from '@config';
 
 const StyledContactSection = styled.section`
   max-width: 600px;
   margin: 0 auto 100px;
   text-align: center;
+  position: relative;
+  isolation: isolate;
+  color: var(--contact-text);
+
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: -40px;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--contact-background);
+    clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 94%);
+    pointer-events: none;
+  }
 
   @media (max-width: 768px) {
     margin: 0 auto 50px;
@@ -16,10 +31,10 @@ const StyledContactSection = styled.section`
   .overline {
     display: block;
     margin-bottom: 20px;
-    color: var(--green);
-    font-family: var(--font-mono);
+    color: var(--accent);
+    font-family: var(--font-sans);
     font-size: var(--fz-md);
-    font-weight: 400;
+    font-weight: 600;
 
     &:before {
       bottom: 0;
@@ -33,41 +48,53 @@ const StyledContactSection = styled.section`
 
   .title {
     font-size: clamp(40px, 5vw, 60px);
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    color: var(--heading);
   }
 
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
     margin-top: 50px;
   }
+
+  .email-address {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto 0;
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: var(--fz-md);
+    overflow-wrap: anywhere;
+    text-underline-offset: 5px;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      outline-color: var(--accent);
+    }
+  }
 `;
 
-const Contact = () => {
-  const revealContainer = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+const Contact = () => (
+  <StyledContactSection id="contact">
+    <h2 className="numbered-heading overline">What’s Next?</h2>
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
+    <h2 className="title">Get In Touch</h2>
 
-    sr.reveal(revealContainer.current, srConfig());
-  }, []);
+    {profile.contact.map((paragraph, index) => (
+      <p key={index}>{paragraph}</p>
+    ))}
 
-  return (
-    <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
-
-      <h2 className="title">Get In Touch</h2>
-
-      {profile.contact.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
-      ))}
-
-      <a className="email-link" href={`mailto:${email}`}>
-        Say Hello
-      </a>
-    </StyledContactSection>
-  );
-};
+    <a className="email-link" href={`mailto:${email}`}>
+      Say Hello
+    </a>
+    <a className="email-address" href={`mailto:${email}`}>
+      {email}
+    </a>
+  </StyledContactSection>
+);
 
 export default Contact;

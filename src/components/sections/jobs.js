@@ -28,6 +28,7 @@ const StyledJobsSection = styled.section`
 const StyledTabList = styled.div`
   position: relative;
   z-index: 3;
+  flex-shrink: 0;
   width: max-content;
   padding: 0;
   margin: 0;
@@ -35,35 +36,10 @@ const StyledTabList = styled.div`
 
   @media (max-width: 600px) {
     display: flex;
+    width: 100%;
     overflow-x: auto;
-    width: calc(100% + 100px);
-    padding-left: 50px;
-    margin-left: -50px;
-    margin-bottom: 30px;
-  }
-  @media (max-width: 480px) {
-    width: calc(100% + 50px);
-    padding-left: 25px;
-    margin-left: -25px;
-  }
-
-  li {
-    &:first-of-type {
-      @media (max-width: 600px) {
-        margin-left: 50px;
-      }
-      @media (max-width: 480px) {
-        margin-left: 25px;
-      }
-    }
-    &:last-of-type {
-      @media (max-width: 600px) {
-        padding-right: 50px;
-      }
-      @media (max-width: 480px) {
-        padding-right: 25px;
-      }
-    }
+    overscroll-behavior-x: contain;
+    margin-bottom: 28px;
   }
 `;
 
@@ -75,10 +51,10 @@ const StyledTabButton = styled.button`
   height: var(--tab-height);
   padding: 0 20px 2px;
   border-left: 2px solid var(--lightest-navy);
-  background-color: transparent;
+  background-color: ${({ isActive }) => (isActive ? 'var(--accent-soft)' : 'transparent')};
   color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--slate)')};
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
+  font-family: var(--font-sans);
+  font-size: var(--fz-md);
   text-align: left;
   white-space: nowrap;
 
@@ -87,7 +63,9 @@ const StyledTabButton = styled.button`
   }
   @media (max-width: 600px) {
     ${({ theme }) => theme.mixins.flexCenter};
-    min-width: 120px;
+    flex: 0 0 var(--tab-width);
+    width: var(--tab-width);
+    min-width: var(--tab-width);
     padding: 0 15px;
     border-left: 0;
     border-bottom: 2px solid var(--lightest-navy);
@@ -96,7 +74,7 @@ const StyledTabButton = styled.button`
 
   &:hover,
   &:focus {
-    background-color: var(--light-navy);
+    background-color: var(--accent-soft);
   }
 `;
 
@@ -119,17 +97,15 @@ const StyledHighlight = styled.div`
     width: 100%;
     max-width: var(--tab-width);
     height: 2px;
-    margin-left: 50px;
+    margin-left: 0;
     transform: translateX(calc(${({ activeTabId }) => activeTabId} * var(--tab-width)));
-  }
-  @media (max-width: 480px) {
-    margin-left: 25px;
   }
 `;
 
 const StyledTabPanels = styled.div`
   position: relative;
   width: 100%;
+  min-width: 0;
   margin-left: 20px;
 
   @media (max-width: 600px) {
@@ -148,13 +124,18 @@ const StyledTabPanel = styled.div`
 
   ul {
     ${({ theme }) => theme.mixins.fancyList};
+
+    li {
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
   }
 
   h3 {
     margin-bottom: 2px;
     font-size: var(--fz-xxl);
-    font-weight: 500;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.4;
 
     .company {
       color: var(--green);
@@ -164,8 +145,9 @@ const StyledTabPanel = styled.div`
   .range {
     margin-bottom: 25px;
     color: var(--light-slate);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fz-xs);
+    line-height: 1.6;
   }
 `;
 
@@ -207,7 +189,7 @@ const Jobs = () => {
       return;
     }
 
-    sr.reveal(revealContainer.current, srConfig());
+    sr.reveal(revealContainer.current, srConfig(200, 0));
   }, []);
 
   const focusTab = () => {

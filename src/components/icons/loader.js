@@ -4,23 +4,24 @@ const IconLoader = () => (
   <svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
     <title>Ayman Awal</title>
     <g>
-      <g id="A" transform="translate(11.000000, 5.000000)">
-        <path
-          d="M25 61 36 30h7l11 31h-6l-3-9H34l-3 9Zm11-14h7l-3.5-11Z"
-          fill="currentColor"
-        />
+      <g id="A">
+        <text
+          x="48"
+          y="68"
+          textAnchor="middle"
+          fontFamily="Georgia, serif"
+          fontStyle="italic"
+          fontSize="64"
+          fill="currentColor">
+          a.
+        </text>
       </g>
       <path
         stroke="currentColor"
-        strokeWidth="5"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M 50, 5
-                  L 11, 27
-                  L 11, 72
-                  L 50, 95
-                  L 89, 73
-                  L 89, 28 z"
+        d="M 28 8 H 72 Q 92 8 92 28 V 72 Q 92 92 72 92 H 28 Q 8 92 8 72 V 28 Q 8 8 28 8 Z"
       />
     </g>
   </svg>

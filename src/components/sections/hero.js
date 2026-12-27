@@ -10,6 +10,7 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
+  min-height: 100svh;
   height: auto;
   padding: var(--nav-height) 0 80px;
 
@@ -20,25 +21,37 @@ const StyledHeroSection = styled.section`
 
   h1 {
     margin: 0 0 30px 4px;
-    color: var(--green);
-    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
     font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
-    font-weight: 400;
+    font-weight: 500;
+    letter-spacing: 0;
 
     @media (max-width: 480px) {
       margin: 0 0 20px 2px;
     }
   }
 
+  h2 {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.15;
+  }
+
   h3 {
     margin-top: 5px;
-    color: var(--slate);
-    line-height: 0.9;
+    color: var(--heading);
+    font-size: clamp(29px, 4.5vw, 58px);
+    line-height: 1.2;
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   p {
     margin: 20px 0 0;
-    max-width: 540px;
+    max-width: 58ch;
   }
 
   .email-link {

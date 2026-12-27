@@ -21,8 +21,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
+    background-color: var(--accent);
+    color: var(--on-accent);
   }
 
   /* Provide basic, default focus styles.*/
@@ -77,8 +77,8 @@ const GlobalStyle = createGlobalStyle`
     background-color: var(--navy);
     color: var(--slate);
     font-family: var(--font-sans);
-    font-size: var(--fz-xl);
-    line-height: 1.3;
+    font-size: var(--fz-lg);
+    line-height: 1.65;
 
     @media (max-width: 480px) {
       font-size: var(--fz-lg);
@@ -96,7 +96,7 @@ const GlobalStyle = createGlobalStyle`
       }
 
       #content > * {
-        filter: blur(5px) brightness(0.7);
+        filter: blur(5px);
         transition: var(--transition);
         pointer-events: none;
         user-select: none;
@@ -116,16 +116,17 @@ const GlobalStyle = createGlobalStyle`
     width: 100%;
     max-width: 1600px;
     min-height: 100vh;
+    --page-gutter: clamp(20px, 5vw, 50px);
     padding: 200px 150px;
 
     @media (max-width: 1080px) {
       padding: 200px 100px;
     }
     @media (max-width: 768px) {
-      padding: 150px 50px;
+      padding: 150px var(--page-gutter);
     }
     @media (max-width: 480px) {
-      padding: 125px 25px;
+      padding: 125px var(--page-gutter);
     }
 
     &.fillHeight {
@@ -135,10 +136,10 @@ const GlobalStyle = createGlobalStyle`
         padding: 0 100px;
       }
       @media (max-width: 768px) {
-        padding: 0 50px;
+        padding: 0 var(--page-gutter);
       }
       @media (max-width: 480px) {
-        padding: 0 25px;
+        padding: 0 var(--page-gutter);
       }
     }
   }
@@ -147,6 +148,7 @@ const GlobalStyle = createGlobalStyle`
     margin: 0 auto;
     padding: 100px 0;
     max-width: 1000px;
+    scroll-margin-top: var(--nav-height);
 
     @media (max-width: 768px) {
       padding: 80px 0;
@@ -166,17 +168,22 @@ const GlobalStyle = createGlobalStyle`
     margin: 0 0 10px 0;
     font-weight: 600;
     color: var(--lightest-slate);
-    line-height: 1.1;
+    line-height: 1.25;
   }
 
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 80px);
+    font-size: clamp(32px, 6vw, 72px);
   }
 
   .medium-heading {
     margin: 0;
     font-size: clamp(40px, 8vw, 60px);
+  }
+
+  .big-heading,
+  .medium-heading {
+    letter-spacing: -0.025em;
   }
 
   .numbered-heading {
@@ -185,42 +192,27 @@ const GlobalStyle = createGlobalStyle`
     position: relative;
     margin: 10px 0 40px;
     width: 100%;
-    font-size: clamp(26px, 5vw, var(--fz-heading));
-    white-space: nowrap;
+    font-size: clamp(27px, 4vw, var(--fz-heading));
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 
     &:before {
-      position: relative;
-      bottom: 4px;
-      counter-increment: section;
-      content: '0' counter(section) '.';
-      margin-right: 10px;
-      color: var(--green);
-      font-family: var(--font-mono);
-      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
-      font-weight: 400;
-
-      @media (max-width: 480px) {
-        margin-bottom: -3px;
-        margin-right: 5px;
-      }
+      display: none;
     }
 
     &:after {
       content: '';
       display: block;
       position: relative;
-      top: -5px;
-      width: 300px;
+      width: 120px;
       height: 1px;
+      flex: 1;
+      max-width: 180px;
       margin-left: 20px;
       background-color: var(--lightest-navy);
 
-      @media (max-width: 1080px) {
-        width: 200px;
-      }
-      @media (max-width: 768px) {
-        width: 100%;
-      }
       @media (max-width: 600px) {
         margin-left: 10px;
       }
@@ -291,7 +283,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   p {
-    margin: 0 0 15px 0;
+    margin: 0 0 24px 0;
+    line-height: 1.7;
 
     &:last-child,
     &:last-of-type {
@@ -304,7 +297,7 @@ const GlobalStyle = createGlobalStyle`
 
     & > code {
       background-color: var(--light-navy);
-      color: var(--white);
+      color: var(--accent);
       font-size: var(--fz-sm);
       border-radius: var(--border-radius);
       padding: 0.3em 0.5em;
@@ -394,6 +387,7 @@ const GlobalStyle = createGlobalStyle`
     font-family: var(--font-mono);
     font-size: var(--fz-md);
     font-weight: 400;
+    letter-spacing: 0.08em;
   }
 
   .subtitle {

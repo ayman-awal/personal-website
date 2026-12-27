@@ -15,6 +15,9 @@ const StyledProjectsSection = styled.section`
 
   h2 {
     font-size: clamp(24px, 5vw, var(--fz-heading));
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
 
   .archive-link {
@@ -29,13 +32,13 @@ const StyledProjectsSection = styled.section`
     ${({ theme }) => theme.mixins.resetList};
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     grid-gap: 15px;
     position: relative;
     margin-top: 50px;
 
     @media (max-width: 1080px) {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
     }
   }
 
@@ -54,7 +57,8 @@ const StyledProject = styled.li`
     &:hover,
     &:focus-within {
       .project-inner {
-        transform: translateY(-7px);
+        transform: translateY(-4px);
+        border-color: var(--accent);
       }
     }
   }
@@ -74,8 +78,13 @@ const StyledProject = styled.li`
     padding: 2rem 1.75rem;
     border-radius: var(--border-radius);
     background-color: var(--light-navy);
+    border: 1px solid var(--border);
     transition: var(--transition);
     overflow: auto;
+
+    @media (max-width: 480px) {
+      padding: 24px 20px;
+    }
   }
 
   .project-top {
@@ -84,9 +93,12 @@ const StyledProject = styled.li`
 
     .folder {
       color: var(--green);
+      padding: 10px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
       svg {
-        width: 40px;
-        height: 40px;
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -99,6 +111,8 @@ const StyledProject = styled.li`
       a {
         ${({ theme }) => theme.mixins.flexCenter};
         padding: 5px 7px;
+        min-width: 44px;
+        min-height: 44px;
 
         &.external {
           svg {
@@ -138,8 +152,9 @@ const StyledProject = styled.li`
   }
 
   .project-description {
-    color: var(--light-slate);
-    font-size: 17px;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.7;
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
@@ -149,7 +164,7 @@ const StyledProject = styled.li`
   .project-context {
     margin-bottom: 12px;
     color: var(--green);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fz-xs);
     line-height: 1.6;
   }
@@ -164,8 +179,8 @@ const StyledProject = styled.li`
     list-style: none;
 
     li {
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
+      font-family: var(--font-sans);
+      font-size: var(--fz-sm);
       line-height: 1.75;
 
       &:not(:last-of-type) {

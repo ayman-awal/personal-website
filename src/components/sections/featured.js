@@ -25,6 +25,10 @@ const StyledProject = styled.li`
 
   @media (max-width: 768px) {
     ${({ theme }) => theme.mixins.boxShadow};
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
   }
 
   &:not(:last-of-type) {
@@ -158,13 +162,15 @@ const StyledProject = styled.li`
     padding: 25px;
     border-radius: var(--border-radius);
     background-color: var(--light-navy);
-    color: var(--light-slate);
+    border: 1px solid var(--border);
+    color: var(--text);
     font-size: var(--fz-lg);
 
     @media (max-width: 768px) {
       padding: 20px 0;
       background-color: transparent;
       box-shadow: none;
+      border: 0;
 
       &:hover {
         box-shadow: none;
@@ -193,8 +199,8 @@ const StyledProject = styled.li`
     li {
       margin: 0 20px 5px 0;
       color: var(--light-slate);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+      font-family: var(--font-sans);
+      font-size: 15px;
       white-space: nowrap;
     }
 
@@ -218,13 +224,15 @@ const StyledProject = styled.li`
 
     .source-label {
       margin-left: 6px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
+      font-family: var(--font-sans);
+      font-size: var(--fz-sm);
     }
 
     a {
       ${({ theme }) => theme.mixins.flexCenter};
       padding: 10px;
+      min-width: 44px;
+      min-height: 44px;
 
       &.external {
         svg {
@@ -256,13 +264,14 @@ const StyledProject = styled.li`
     @media (max-width: 768px) {
       grid-column: 1 / -1;
       height: 100%;
-      opacity: 0.25;
+      opacity: 0.05;
     }
 
     a {
       width: 100%;
       height: 100%;
-      background-color: var(--green);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--border-radius);
       vertical-align: middle;
 
@@ -279,7 +288,7 @@ const StyledProject = styled.li`
       }
 
       &:before {
-        content: '';
+        content: none;
         position: absolute;
         width: 100%;
         height: 100%;
@@ -296,14 +305,14 @@ const StyledProject = styled.li`
 
     .img {
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
+      mix-blend-mode: normal;
+      filter: none;
 
       @media (max-width: 768px) {
         object-fit: cover;
         width: auto;
         height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
+        filter: none;
       }
     }
 

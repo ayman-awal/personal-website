@@ -7,10 +7,24 @@ import { usePrefersReducedMotion } from '@hooks';
 
 const StyledAboutSection = styled.section`
   max-width: 900px;
+  position: relative;
+  isolation: isolate;
+
+  &:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -20px auto -20px 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--section-tint);
+    clip-path: polygon(0 0, 100% 5%, 100% 94%, 0 100%);
+    pointer-events: none;
+  }
 
   .inner {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-gap: 50px;
 
     @media (max-width: 768px) {
@@ -19,96 +33,98 @@ const StyledAboutSection = styled.section`
   }
 `;
 const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
+  .toolkit-heading {
+    margin: 30px 0 14px;
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: var(--fz-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .skills-list {
+    margin: 0;
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 125px minmax(0, 1fr);
+      gap: 14px;
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+
+      @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      @media (min-width: 769px) and (max-width: 1080px) {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    dt {
+      color: var(--heading);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 0;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
 
     li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+      font-size: 17px;
+      line-height: 1.65;
 
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
+      &:not(:last-child):after {
+        content: '/';
+        margin: 0 8px;
+        color: var(--text-muted);
       }
     }
   }
 `;
 const StyledPic = styled.div`
   position: relative;
-  max-width: 300px;
+  max-width: 340px;
+  width: 100%;
 
   @media (max-width: 768px) {
     margin: 50px auto 0;
-    width: 70%;
+    width: clamp(220px, 72vw, 320px);
+    max-width: 100%;
   }
 
   .wrapper {
     ${({ theme }) => theme.mixins.boxShadow};
     display: block;
-    position: relative;
+    padding: 10px;
     width: 100%;
+    border: 1px solid var(--border);
     border-radius: var(--border-radius);
-    background-color: var(--green);
+    background-color: var(--surface);
 
-    &:hover,
-    &:focus {
-      outline: 0;
-      transform: translate(-4px, -4px);
-
-      &:after {
-        transform: translate(8px, 8px);
-      }
-
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover {
+        transform: translateY(-3px);
       }
     }
 
     .img {
-      position: relative;
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1);
-      transition: var(--transition);
-    }
-
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
       width: 100%;
-      height: 100%;
-      border-radius: var(--border-radius);
-      transition: var(--transition);
-    }
-
-    &:before {
-      top: 0;
-      left: 0;
-      background-color: var(--navy);
-      mix-blend-mode: screen;
-    }
-
-    &:after {
-      border: 2px solid var(--green);
-      top: 14px;
-      left: 14px;
-      z-index: -1;
+      border-radius: 6px;
+      overflow: hidden;
     }
   }
 `;
@@ -125,8 +141,6 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = profile.skills;
-
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
       <h2 className="numbered-heading">About Me</h2>
@@ -137,23 +151,38 @@ const About = () => {
             {profile.about.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
-            <p>Here are some technologies I've worked with:</p>
           </div>
 
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
+          <div className="toolkit" aria-labelledby="toolkit-heading">
+            <h3 id="toolkit-heading" className="toolkit-heading">
+              My technical toolkit
+            </h3>
+            <dl className="skills-list">
+              {profile.skillGroups.map(({ label, items }) => (
+                <div className="skill-group" key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    <ul>
+                      {items.map(skill => (
+                        <li key={skill}>{skill}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </StyledText>
 
         <StyledPic>
           <div className="wrapper">
             <StaticImage
               className="img"
-              src="../../images/me.png"
-              width={500}
-              quality={95}
+              src="../../images/me.jpg"
+              width={600}
+              quality={90}
               formats={['AUTO', 'WEBP', 'AVIF']}
-              alt="Ayman Awal — portrait placeholder"
+              alt="Portrait of Ayman Awal"
             />
           </div>
         </StyledPic>
