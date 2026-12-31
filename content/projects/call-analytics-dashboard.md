@@ -8,7 +8,6 @@ tech: ["PHP", "JavaScript", "MySQL", "SQL"]
 github: ""
 frontend: ""
 external: ""
-caseStudy: ""
 showInProjects: true
 ---
 

@@ -216,6 +216,7 @@ const StyledProject = styled.li`
 
   .project-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     position: relative;
     margin-top: 10px;
@@ -248,10 +249,6 @@ const StyledProject = styled.li`
       }
     }
 
-    .cta {
-      ${({ theme }) => theme.mixins.smallButton};
-      margin: 10px;
-    }
   }
 
   .project-image {
@@ -354,7 +351,6 @@ const Featured = () => {
               github
               frontend
               external
-              cta
             }
             html
           }
@@ -387,7 +383,7 @@ const Featured = () => {
         {featuredProjects &&
           featuredProjects.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, frontend, cover, cta, category } = frontmatter;
+            const { external, title, tech, github, frontend, cover, category } = frontmatter;
             const image = cover?.childImageSharp ? getImage(cover) : null;
 
             return (
@@ -414,11 +410,6 @@ const Featured = () => {
                     )}
 
                     <div className="project-links">
-                      {cta && (
-                        <a href={cta} aria-label="Course Link" className="cta">
-                          Learn More
-                        </a>
-                      )}
                       {github && (
                         <a
                           href={github}
@@ -433,12 +424,13 @@ const Featured = () => {
                           <span className="source-label">Frontend</span>
                         </a>
                       )}
-                      {external && !cta && (
+                      {external && (
                         <a
                           href={external}
-                          aria-label={`Read the ${title} project story`}
+                          aria-label={`Open ${title} live demo`}
                           className="external">
                           <Icon name="External" />
+                          <span className="source-label">Demo</span>
                         </a>
                       )}
                     </div>

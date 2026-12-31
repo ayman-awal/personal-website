@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { graphql, Link } from 'gatsby';
+import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
@@ -215,11 +215,6 @@ const ArchivePage = ({ location, data }) => {
                               <Icon name="GitHub" />
                             </a>
                           )}
-                          {links.caseStudy && (
-                            <Link to={links.caseStudy} aria-label={`Read the ${title} case study`}>
-                              <Icon name="Bookmark" />
-                            </Link>
-                          )}
                           {ios && (
                             <a href={ios} aria-label="Apple App Store Link">
                               <Icon name="AppStore" />
@@ -265,7 +260,6 @@ export const pageQuery = graphql`
             github
             frontend
             external
-            caseStudy
             ios
             android
             company

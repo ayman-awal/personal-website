@@ -4,7 +4,7 @@ A personalized version of [Brittany Chiang's v4 portfolio](https://github.com/bc
 
 Main reading copy uses a native sans-serif font at 18px, brighter text, and generous line spacing. Headings use stronger weights, project descriptions use the same reading size, and experience bullets have extra spacing. Code blocks retain their monospace font.
 
-The shared color palette lives in `src/config.js` under `colors`; `src/styles/variables.js` exposes semantic CSS tokens and compatibility aliases for the original components. The dark theme also covers navigation, the loader, project stories, and code blocks.
+The shared color palette lives in `src/config.js` under `colors`; `src/styles/variables.js` exposes semantic CSS tokens and compatibility aliases for the original components. The dark theme also covers navigation, the loader, and code blocks.
 
 Original geometric background layers in `src/components/background-scene.js` shift gently with scroll position. They use passive scroll events and one scheduled animation frame, without a continuous animation loop or third-party assets. Reduced-motion preferences keep the background static. About and Contact have angled color bands, inspired by the section transitions on Jason Chhay's portfolio while retaining this site's section layout.
 
@@ -41,7 +41,6 @@ If an interrupted installation leaves Sharp's native image module unavailable, r
 - `content/jobs/`: experience entries. Each folder contains Markdown with role, company, dates, and bullet points.
 - `content/featured/`: independently designed, built, and deployed personal projects. Only SignalOps is featured at present. SVG illustrations and raster screenshots are supported.
 - `content/projects/`: the other-project cards and archive rows. `projectType` distinguishes `personal` from `professional`, `company` provides organization attribution, and `showInProjects` controls grid visibility.
-- `content/posts/`: project stories rendered with the original post template.
 - `src/images/me.jpg`: supplied About Me portrait, converted from HEIC to an optimized JPEG for browser compatibility. Gatsby generates responsive JPEG, WebP, and AVIF variants while preserving the photo's original framing and aspect ratio.
 - `src/images/logo.png` and `src/components/icons/{logo,loader}.js`: personalized A monogram.
 - `static/resume.txt`: text résumé built from the supplied education, experience, projects, and contact details, linked from the navigation and mobile menu.
@@ -53,29 +52,25 @@ The portfolio uses Ayman's supplied biography, education, experience, project de
 
 Add a folder under `content/featured/` containing an `index.md` and a cover image. Set `projectType: "personal"`, `order`, `title`, `category`, `cover`, and `tech`; add only genuinely available links. The featured query accepts personal projects only. Add a corresponding `content/projects/` entry with `showInProjects: false` if it should also appear in the archive. No component changes or placeholder cards are needed.
 
-### Professional projects and case studies
+### Professional projects
 
 Professional entries use `projectType: "professional"` and `company: "Genusys Inc."`. Their source-code links are deliberately empty, and the shared link helper also suppresses repository links for professional projects in both the cards and the archive. Cards without links render plain project titles, not empty anchors.
 
-The optional `caseStudy` frontmatter field is empty by default. Set it to a real internal route, such as an approved existing project-story URL, only when ready to link an engineering case study. Set `external` only for a genuine public site. Existing story pages remain available, but the professional cards and archive do not link to them by default. No employer source code, private repository links, internal endpoints, or customer data are added.
+Set `external` only for a genuine public site. No employer source code, private repository links, internal endpoints, or customer data are added.
 
 The latest experience wording is preserved verbatim in `content/jobs/` and the résumé's experience section. Experience has one tab per employer; the Genusys tab shows both roles, each with its own title, dates, location, and bullets, newest first. To add a role, create another Markdown entry using the same `company` value and employer `tabLabel`, with its own start `date`, `range`, and responsibilities. Gatsby orders roles by date, and the component groups them automatically. The supplied résumé list has **10 bullets (4 + 5 + 1)** even though the earlier request refers to 11; no missing contribution has been invented.
 
-Project order is controlled by the `order` frontmatter field. Project creation/publication dates were not supplied: no dates are invented, story pages omit undated timestamps, and the archive uses an em dash for an unknown year. Job entries retain the supplied date ranges and locations. The diagrams are conceptual system overviews based on the supplied descriptions, not product screenshots.
+Project order is controlled by the `order` frontmatter field. Project creation/publication dates were not supplied: no dates are invented, and the archive uses an em dash for an unknown year. Job entries retain the supplied date ranges and locations. The diagrams are conceptual system overviews based on the supplied descriptions, not product screenshots.
 
 The About Me section uses the supplied portrait. Set your real site domain before publishing, as described below.
 
 ## Deployment
 
-Build command: `npm run build`. Output directory: `public`.
+Import [ayman-awal/personal-website](https://github.com/ayman-awal/personal-website) in [Vercel](https://vercel.com/new). Use the repository root, Gatsby, Node.js 22.x and production branch `main`. Leave build overrides off so Vercel reads `vercel.json`.
 
-Set `GATSBY_SITE_URL` to your real domain in your host's build environment. It currently defaults to `https://example.com`, which is used in metadata, robots.txt, and sitemap output until replaced:
+GitHub Actions runs `npm ci`, lint, tests and the production build on pull requests into `main` and pushes to `main`. Vercel independently runs the same checks before publishing branch previews or production builds. A failed command stops that deployment. No Vercel token is needed in GitHub. To block merges until CI passes, require the `verify` check in a GitHub branch rule.
 
-```sh
-GATSBY_SITE_URL=https://your-domain.example npm run build
-```
-
-No analytics ID, site-verification token, service worker, or other personal account configuration from the original owner is active.
+Gatsby uses Vercel's production domain for metadata, robots.txt and the sitemap. To override it, set `GATSBY_SITE_URL` to the full HTTPS URL in Vercel and redeploy. Local builds default to `https://example.com`.
 
 ## Upstream and changes
 

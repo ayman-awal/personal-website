@@ -8,7 +8,6 @@ tech: ["PHP", "Authorize.Net", "PayPal Express", "Apple Pay", "Google Pay"]
 github: ""
 frontend: ""
 external: ""
-caseStudy: ""
 showInProjects: true
 ---
 

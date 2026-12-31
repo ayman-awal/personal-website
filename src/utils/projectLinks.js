@@ -30,14 +30,12 @@ const getProjectLinks = project => {
   const github = professional ? null : usableHref(project.github);
   const frontend = professional ? null : usableHref(project.frontend);
   const external = usableHref(project.external);
-  const caseStudy = usableHref(project.caseStudy);
 
   return {
     github,
     frontend,
     external,
-    caseStudy,
-    primary: caseStudy || external || github || frontend,
+    primary: external || github || frontend,
   };
 };
 

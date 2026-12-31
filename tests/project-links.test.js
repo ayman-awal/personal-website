@@ -14,16 +14,10 @@ test('professional projects never expose source links, even if repository fields
   assert.equal(links.primary, null);
 });
 
-test('professional case studies are explicit and do not reveal repository links', () => {
-  const links = getProjectLinks({
-    projectType: 'professional',
-    ...repositories,
-    caseStudy: '/engineering/case-study/',
-  });
-  assert.equal(links.caseStudy, '/engineering/case-study/');
-  assert.equal(links.primary, links.caseStudy);
-  assert.equal(links.github, null);
-  assert.equal(links.frontend, null);
+test('the live demo takes priority over source repositories', () => {
+  const external = 'https://signalopsapp.com/';
+  const links = getProjectLinks({ projectType: 'personal', ...repositories, external });
+  assert.equal(links.primary, external);
 });
 
 test('personal projects retain their independent backend and frontend repositories', () => {
@@ -42,7 +36,7 @@ test('missing, placeholder, and unsafe links do not create clickable cards', () 
     'https://example.com',
     'javascript:void(0)',
   ]) {
-    const links = getProjectLinks({ github: href, external: href, caseStudy: href });
+    const links = getProjectLinks({ github: href, external: href });
     assert.equal(links.primary, null, `Unexpected link for ${href}`);
   }
 });

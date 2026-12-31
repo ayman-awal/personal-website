@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useStaticQuery, graphql } from 'gatsby';
+import { useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { srConfig } from '@config';
@@ -202,7 +202,6 @@ const Projects = () => {
               github
               frontend
               external
-              caseStudy
             }
             html
           }
@@ -272,21 +271,13 @@ const Projects = () => {
                     <Icon name="External" />
                   </a>
                 )}
-                {links.caseStudy && (
-                  <Link to={links.caseStudy} aria-label={`Read the ${title} case study`}>
-                    <Icon name="Bookmark" />
-                  </Link>
-                )}
               </div>
             )}
           </div>
 
           <h3 className="project-title">
             {links.primary ? (
-              <a
-                href={links.primary}
-                target={links.caseStudy ? undefined : '_blank'}
-                rel={links.caseStudy ? undefined : 'noreferrer'}>
+              <a href={links.primary} target="_blank" rel="noreferrer">
                 {title}
               </a>
             ) : (

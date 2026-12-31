@@ -8,7 +8,6 @@ tech: ["JavaScript", "REST APIs", "WebSockets", "SSO", "CRM SDK"]
 github: ""
 frontend: ""
 external: ""
-caseStudy: ""
 showInProjects: true
 ---
 

@@ -8,7 +8,6 @@ tech: ["Node.js", "Express.js", "JWT", "PostgreSQL"]
 github: ""
 frontend: ""
 external: ""
-caseStudy: ""
 showInProjects: false
 ---
 

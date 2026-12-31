@@ -1,10 +1,16 @@
 const config = require('./src/config');
 
+const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  process.env.GATSBY_SITE_URL ||
+  (productionDomain && `https://${productionDomain}`) ||
+  'https://example.com';
+
 module.exports = {
   siteMetadata: {
     title: config.profile.name,
     description: config.profile.description,
-    siteUrl: process.env.GATSBY_SITE_URL || 'https://example.com', // No trailing slash allowed!
+    siteUrl: siteUrl.replace(/\/+$/, ''),
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '',
   },
@@ -25,7 +31,7 @@ module.exports = {
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,
         display: 'minimal-ui',
-        icon: 'src/images/logo.png',
+        icon: 'src/images/monogram.svg',
       },
     },
     {
@@ -40,13 +46,7 @@ module.exports = {
       options: {
         name: 'content',
         path: `${__dirname}/content/`,
-      },
-    },
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        name: `posts`,
-        path: `${__dirname}/content/posts`,
+        ignore: ['**/content/posts/**'],
       },
     },
     {

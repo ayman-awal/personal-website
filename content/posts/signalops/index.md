@@ -1,7 +1,7 @@
 ---
 order: 1
 title: "SignalOps — Incident Management Platform"
-description: "An incident management platform that transforms external alerts into actionable incidents. I built SignalOps to help engineers monitor events in real time, manage incident lifecycles, maintain audit trails, and track operational metrics."
+description: "An incident management platform that helps engineers detect, track, and resolve operational issues from a centralized dashboard. I built SignalOps with secure webhook ingestion, automated incident creation, real-time WebSocket notifications, incident lifecycle management, persistent audit trails, and operational analytics."
 slug: "/pensieve/signalops/"
 tags: ["Personal project"]
 draft: false
@@ -9,7 +9,7 @@ draft: false
 
 ### Overview
 
-SignalOps is an incident management platform that helps engineering teams turn external system alerts into actionable incidents and manage them throughout their lifecycle.
+An incident management platform that helps engineers detect, track, and resolve operational issues from a centralized dashboard. I built SignalOps with secure webhook ingestion, automated incident creation, real-time WebSocket notifications, incident lifecycle management, persistent audit trails, and operational analytics.
 
 ### Architecture and implementation
 
@@ -33,19 +33,16 @@ SignalOps has become an opportunity for me to deepen my understanding of backend
 
 - Java
 - Spring Boot
-- Spring Security
 - PostgreSQL
 - Next.js
 - TypeScript
 - WebSockets
 - Docker
-- AWS Amplify
-- AWS ECS Fargate
-- AWS ECR
-- AWS RDS
 - GitHub Actions
 
 ### Links
+
+[Live demo](https://signalopsapp.com/)
 
 Backend: https://github.com/ayman-awal/signalops-backend
 
