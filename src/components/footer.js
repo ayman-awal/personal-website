@@ -82,7 +82,10 @@ const Footer = () => (
     </StyledSocialLinks>
 
     <StyledCredit>
-      <a href="https://brittanychiang.com/">Design &amp; original code by Brittany Chiang</a>
+      <a href="https://brittanychiang.com/">Built on code by Brittany Chiang</a>
+      <div style={{ marginTop: 12 }}>
+        Inspiration from <a href="https://www.jasonchhay.com/">Jason Chhay</a>
+      </div>
       <div style={{ marginTop: 12 }}>Personalized for Ayman Awal</div>
     </StyledCredit>
   </StyledFooter>

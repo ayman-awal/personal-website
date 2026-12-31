@@ -2,9 +2,9 @@
 order: 2
 title: "AI Voice Automation"
 projectType: "professional"
-category: "Professional Project — Genusys Inc."
+category: "Genusys Inc."
 company: "Genusys Inc."
-tech: ["Python", "Flask", "OpenAI GPT-4.1-mini", "Function Calling", "PHP", "MySQL"]
+tech: ["Python", "Flask", "OpenAI GPT-4.1-mini", "Function Calling"]
 github: ""
 frontend: ""
 external: ""
@@ -12,4 +12,4 @@ caseStudy: ""
 showInProjects: true
 ---
 
-AI voice automation for an insurance IVR, coordinating policy retrieval, customer verification, payment collection, and agent or voicemail routing through OpenAI function calling and Python sessions.
+Production AI voice bots for insurance IVR systems, automating payment collection, insurance quote generation, and customer service through LLM function calling and conversational session management.

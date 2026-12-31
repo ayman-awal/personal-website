@@ -2,7 +2,7 @@
 order: 3
 title: "Cloud Telephony Integration"
 projectType: "professional"
-category: "Professional Project — Genusys Inc."
+category: "Genusys Inc."
 company: "Genusys Inc."
 tech: ["JavaScript", "REST APIs", "WebSockets", "SSO", "CRM SDK"]
 github: ""

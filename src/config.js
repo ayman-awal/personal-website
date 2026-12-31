@@ -21,11 +21,7 @@ module.exports = {
     ],
     skills: skillGroups.flatMap(group => group.items),
     skillGroups,
-    contact: [
-      'I\'m currently pursuing my Master\'s in Computer Science and exploring full-time software engineering opportunities following my graduation in May 2027.',
-      'I\'m always interested in connecting with fellow engineers, discussing interesting technical problems, and exploring opportunities to build meaningful products.',
-      'Whether you have an opportunity, an idea, or just want to say hello, feel free to reach out.',
-    ],
+    contact: ['Feel free to reach out for opportunities, collaborations, or just to connect.'],
   },
 
   socialMedia: [
@@ -67,9 +63,9 @@ module.exports = {
     onAccent: '#172027',
     shadow: 'rgba(0, 0, 0, 0.24)',
     header: 'rgba(25, 29, 33, 0.96)',
-    sectionTint: '#20272c',
-    sectionTintLight: '#1d2429',
-    contactBackground: '#202a30',
+    sectionTint: '#28323a',
+    sectionTintLight: '#232b32',
+    contactBackground: '#2a333c',
     contactText: '#e4e6e8',
   },
 

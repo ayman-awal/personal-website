@@ -2,7 +2,7 @@
 order: 5
 title: "Call Analytics Dashboard"
 projectType: "professional"
-category: "Professional Project — Genusys Inc."
+category: "Genusys Inc."
 company: "Genusys Inc."
 tech: ["PHP", "JavaScript", "MySQL", "SQL"]
 github: ""
@@ -12,4 +12,4 @@ caseStudy: ""
 showInProjects: true
 ---
 
-A full-stack analytics dashboard with authentication, SQL reporting, and call-level drilldowns to monitor payment activity, customer verification, and escalations.
+Full-stack operational analytics platform featuring authentication, SQL reporting, call-level drilldowns, and conversation inspection to monitor automated customer interactions and payment workflows.

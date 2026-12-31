@@ -2,7 +2,7 @@
 order: 4
 title: "Payment Gateway Integrations"
 projectType: "professional"
-category: "Professional Project — Genusys Inc."
+category: "Genusys Inc."
 company: "Genusys Inc."
 tech: ["PHP", "Authorize.Net", "PayPal Express", "Apple Pay", "Google Pay"]
 github: ""

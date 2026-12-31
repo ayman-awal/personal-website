@@ -9,7 +9,7 @@ github: ""
 frontend: ""
 external: ""
 caseStudy: ""
-showInProjects: true
+showInProjects: false
 ---
 
 Node.js/Express REST APIs with JWT authentication, role-based access control, and PostgreSQL integration for secure user and application data management.

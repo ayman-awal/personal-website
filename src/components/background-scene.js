@@ -19,14 +19,14 @@ const StyledScene = styled.div`
     background: var(--section-tint-light);
     clip-path: polygon(0 0, 100% 0, 100% 54%, 0 28%);
     transform: translate3d(0, var(--parallax-back, 0px), 0);
-    opacity: 0.18;
+    opacity: 0.26;
   }
 
   .plane-front {
     background: var(--section-tint);
     clip-path: polygon(0 44%, 63% 12%, 100% 46%, 100% 100%, 0 76%);
     transform: translate3d(0, var(--parallax-front, 0px), 0);
-    opacity: 0.12;
+    opacity: 0.2;
   }
 
   @media (prefers-reduced-motion: no-preference) {
